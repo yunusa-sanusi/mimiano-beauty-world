@@ -25,3 +25,5 @@ DATABASES = {
         'PORT': os.getenv('PORT')
     }
 }
+
+STATICFILES_DIRS = [BASE_DIR / 'static',]
