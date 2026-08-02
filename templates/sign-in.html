@@ -13,45 +13,20 @@
         <div class="sign-in card mx-auto shadow-lg">
           <div class="card-body py-8 px-lg-5">
             <a  class="mb-8 hstack justify-content-center">
-              {% comment %} <img src="{% static 'assets/images/logos/logo-dark.svg' %}"
-                   alt="logo-dark"
-                   class="img-fluid"> {% endcomment %}
               <h3 class="text-center">Mimiano Beauty World</h3>
             </a>
-            {% comment %} <div class="hstack gap-3"> {% endcomment %}
-              {% comment %} <a href="javascript:void(0)"
-                 class="btn btn-outline-light bg-white px-3 py-2 fs-4 text-dark w-50 fw-medium hstack gap-2 lh-lg justify-content-center">Sign
-                In
-                <img src="../assets/images/svgs/icon-google.svg"
-                     alt="google"
-                     class="img-fluid">
-              </a>
-              <a href="javascript:void(0)"
-                 class="btn btn-outline-light bg-white px-3 py-2 fs-4 text-dark w-50 fw-medium hstack gap-2 lh-lg justify-content-center">Sign
-                In
-                <img src="../assets/images/svgs/icon-github.svg"
-                     alt="google"
-                     class="img-fluid">
-              </a> {% endcomment %}
-            {% comment %} </div> {% endcomment %}
-            {% comment %} <div class="position-relative hstack justify-content-center">
-              <hr class="my-8 w-100 d-block">
-              <p class="mb-0 fs-3 bg-body px-3 position-absolute top-50 start-50 translate-middle">OR</p>
-            </div> {% endcomment %}
-            <form class="d-flex flex-column gap-3">
-              <div>
-                <input type="email"
-                       class="form-control border-bottom"
-                       id="exampleInputEmail1"
-                       placeholder="Email"
-                       aria-describedby="emailHelp">
-              </div>
-              <div>
-                <input type="password"
-                       class="form-control border-bottom"
-                       id="inputPassword"
-                       placeholder="Password">
-              </div>
+            
+            <form action="{% url "users:login" %}" method="post" class="d-flex flex-column gap-3">
+              {% csrf_token %}
+              {% if form.non_field_errors %}
+                {% for error in form.non_field_errors %}
+                    <p class="text-danger mb-0">{{ error }}</p>
+                {% endfor %}
+              {% endif %}
+
+              {% for field in form %}
+                {{ field }}
+              {% endfor %}
               <button
                  class="btn btn-dark w-100 justify-content-center py-2 fw-medium my-7 fs-4 lh-lg">Sign In</button>
             </form>

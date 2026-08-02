@@ -1,15 +1,27 @@
 from django.shortcuts import render, redirect
+from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
 
-from .forms import RegisterForm
+from .forms import RegisterForm, LoginForm
 from .services import UserService
 
 
+@login_required(login_url='users:login')
 def dashboard(request):
     return render(request, 'dashboard.html', context={'title': 'Dashboard'})
 
 
 def user_login(request):
-    return render(request, 'sign-in.html', context={'title': 'Login'})
+    if request.method == 'POST':
+        form = LoginForm(request.POST)
+        if form.is_valid():
+            login(request, form.user)
+            return redirect('users:dashboard')
+        else:
+            print(form.errors)
+    else:
+        form = LoginForm()
+    return render(request, 'sign-in.html', context={'title': 'Login', 'form': form})
 
 
 def register_user(request):
@@ -18,6 +30,8 @@ def register_user(request):
         if form.is_valid():
             UserService.register_service(**form.cleaned_data)
             return redirect('users:login')
+        else:
+            print(form.errors)
     else:
         form = RegisterForm()
 
@@ -26,3 +40,8 @@ def register_user(request):
         'form': form
     }
     return render(request, 'sign-up.html', context)
+
+
+def logout_user(request):
+    logout(request)
+    return redirect("users:login")
