@@ -4,8 +4,6 @@ from .base import *
 DEBUG = True
 
 INSTALLED_APPS += [
-    # internal apps
-    'apps.users',
 ]
 
 # Database
