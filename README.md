@@ -1,77 +1,92 @@
 # Mimiano Beauty World
 
-## Overview
+A Django backend for a small online beauty store.
 
-This project is a production-inspired ecommerce platform designed to
-help small businesses transition from manual sales workflows to a modern
-online storefront.
+The idea comes from a real situation: a small business that sells its products
+over WhatsApp. Every sale means answering the same questions, sending the same
+product photos and keeping track of orders in a chat. This project is my attempt
+at replacing that with a simple storefront where customers can browse products
+and place orders themselves.
 
-The initial inspiration comes from a real-world scenario where a small
-business sells products primarily through WhatsApp. As orders increase,
-manually answering customer questions, sharing product images, tracking
-orders, and confirming purchases becomes inefficient and difficult to
-scale.
+I started it to learn Django, and it is still in progress. The sections below
+say what works today and what is planned.
 
-The goal of this platform is to automate that sales process by providing
-customers with a dedicated website where they can browse products, add
-items to a cart, and place orders without relying on messaging apps.
+## What works today
 
-## Problem Statement
+- Registration with email, name, phone number and password. Passwords are checked
+  with Django's password validators.
+- Login and logout using email and password.
+- A dashboard page that requires login.
+- A `Category` model, registered in the Django admin.
 
-Many small businesses rely on social media and messaging platforms to
-sell products. While this approach works initially, it creates several
-challenges as the business grows:
+## Planned
 
-- Customers must request product information manually.
-- Orders are managed through chat conversations.
-- Tracking customer purchases becomes difficult.
-- Managing inventory and order processing becomes increasingly
-  inefficient.
-- There is limited opportunity to build a consistent online shopping
-  experience.
+- [ ] Products with prices, stock and categories
+- [ ] Product list, search and detail pages
+- [ ] Placing an order, with a stock check and an atomic stock update
+- [ ] A "my orders" page for customers
+- [ ] Tests for each of the above
 
-## Proposed Solution
+Payments, multiple vendors, reviews and wishlists are deliberately out of scope.
 
-The application provides an online storefront that enables businesses
-to:
+## Quickstart
 
-- Showcase products in a structured catalog.
-- Allow customers to browse products independently.
-- Provide a seamless shopping cart and checkout experience.
-- Centralize order management for business staff.
-- Lay the foundation for future enhancements such as payments,
-  customer accounts, and vendor support.
+Requires Python 3.10 or newer.
 
-## MVP Scope
+```bash
+git clone <repository-url>
+cd mimiano-beauty-world
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env             # Windows: copy .env.example .env
+python manage.py migrate
+python manage.py createsuperuser # optional, for /admin/
+python manage.py runserver
+```
 
-The first version focuses on:
+Then open http://127.0.0.1:8000/auth/register/ to create an account.
 
-- User authentication
-- Product catalog
-- Product detail pages
-- Shopping cart
-- Order placement
-- Staff order management
+`.env` only needs a `SECRET_KEY`. The placeholder in `.env.example` is fine for
+local use.
 
-Advanced features such as multiple vendors, online payments, wishlists,
-reviews, and analytics are intentionally deferred until there is a
-business need.
+## Project layout
 
-## Architecture Goal
+```text
+apps/
+  users/      custom user model and manager, forms, services, views, urls
+  products/   Category model (more coming)
+mbw_project/
+  settings/   base.py (shared) and local.py (development)
+templates/    base layouts, sign-in, sign-up, dashboard
+static/       compiled CSS
+```
 
-The project is intentionally designed to resemble a production Django
-application rather than a tutorial project. Emphasis is placed on:
+Where to look first:
 
-- Clean project structure
-- Separation of concerns
-- Reusable business logic
-- Maintainable codebase
-- Extensibility for future API development with Django REST Framework
+- `apps/users/models.py` and `apps/users/managers.py` for the custom user model
+- `apps/users/forms.py` for validation on registration and login
+- `apps/users/services.py` for the registration logic
 
-## Portfolio Description
+## Design notes
 
-A production-inspired ecommerce platform designed for small businesses
-transitioning from manual order management to an online sales workflow.
-The application focuses on scalable backend architecture,
-authentication, inventory management, shopping cart functionality, and
-order processing using Django.
+- **Custom user model.** Users log in with their email instead of a username.
+  Django's `AbstractUser` still requires a username, so the manager fills it with
+  a random value when a user is created.
+- **Business logic outside views.** Views handle the request and response, and
+  logic such as creating a user lives in `services.py`, so it can be reused and
+  tested without going through a view.
+- **Settings split by environment.** `base.py` holds shared settings and
+  `local.py` holds development-only ones. The secret key is read from the
+  environment and is never committed.
+- **SQLite for development.** A production deployment would use PostgreSQL.
+
+## How this was built
+
+<!-- Fill this in honestly, in your own words. For example: which parts you wrote
+yourself, which tutorials or docs you followed, and where you used AI assistance
+and for what. MLH asks for this. -->
+
+## Tech
+
+Python, Django 5.2, SQLite, Bootstrap 5 (loaded from a CDN).
