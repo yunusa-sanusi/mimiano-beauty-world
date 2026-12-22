@@ -100,6 +100,9 @@ class LoginForm(forms.Form):
         }
     ))
 
+    def clean_email(self):
+        return self.cleaned_data['email'].lower()
+
     def clean(self):
         cleaned_data = super().clean()
 
