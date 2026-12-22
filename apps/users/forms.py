@@ -47,8 +47,8 @@ class RegisterForm(forms.ModelForm):
         email = self.cleaned_data['email'].lower()
 
         if User.objects.filter(email=email).exists():
-            self.add_error(
-                'email', 'An account with this email already exists')
+            raise ValidationError(
+                'An account with this email already exists')
         return email
 
     def clean_first_name(self):
