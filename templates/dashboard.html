@@ -5,6 +5,9 @@
   <p>Welcome {{ request.user.first_name}} {{ request.user.last_name }}</p>
 
   {% if request.user %}
-    <a href="{% url "users:logout" %}">Logout</a>
+  <form action="{% url 'users:logout' %}" method="post">
+    {% csrf_token %}
+    <button type='submit' class='btn btn-dark w-20 justify-content-center py-2 fw-medium my-7 fs-4 lh-lg'>Logout</button>
+  </form>
   {% endif %}
 {% endblock content %}

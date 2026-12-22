@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 
 from .forms import RegisterForm, LoginForm
 from .services import UserService
@@ -42,6 +43,7 @@ def register_user(request):
     return render(request, 'sign-up.html', context)
 
 
+@require_POST
 def logout_user(request):
     logout(request)
     return redirect("users:login")
