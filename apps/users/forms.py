@@ -80,7 +80,7 @@ class RegisterForm(forms.ModelForm):
         password2 = cleaned_data.get('confirm_password')
 
         if (password != password2):
-            self.add_error('confirm_password', 'Passwords do not match')
+            raise ValidationError('Passwords do not match')
 
         return cleaned_data
 
