@@ -14,7 +14,7 @@ class CustomUserManager(UserManager):
         if not password:
             raise ValueError(_('Password must be entered'))
 
-        email = self.normalize_email(email)
+        email = self.normalize_email(email).lower()
         username = self._generate_username()
         user = self.model(email=email, username=username, **extra_fields)
         user.set_password(password)
