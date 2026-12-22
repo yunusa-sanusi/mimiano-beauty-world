@@ -44,7 +44,7 @@ class RegisterForm(forms.ModelForm):
         }
 
     def clean_email(self):
-        email = self.cleaned_data.get('email')
+        email = self.cleaned_data['email'].lower()
 
         if User.objects.filter(email=email).exists():
             self.add_error(
